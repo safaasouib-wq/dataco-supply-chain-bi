@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Source de donnees Tableau : cube SSAS SupplyChain_Cube / [SupplyChain Cube] (localhost\SQL2022, authentification Windows).
+     Double-cliquer sur ce fichier (ou Fichier > Ouvrir dans Tableau Desktop) pour ouvrir la connexion. -->
+<datasource formatted-name='SupplyChain_Cube' inline='true' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <connection authentication='sspi' class='msolap' cube='SupplyChain Cube' dbname='SupplyChain_Cube' server='localhost\SQL2022' tablename='SupplyChain Cube' username='' />
+</datasource>

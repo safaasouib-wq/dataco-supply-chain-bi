@@ -1,0 +1,142 @@
+// =====================================================================
+// Projet  : Supply Chain Performance & Analytics (DataCo Logistics)
+// Cube    : [SupplyChain Cube]  -- base SSAS : SupplyChain_Cube
+// Serveur : localhost\SQL2022   (Analysis Services, mode multidimensionnel)
+//
+// Mode d'emploi (SSMS) :
+//   1. Connecter > Analysis Services > localhost\SQL2022
+//   2. Nouvelle requête MDX, choisir la base SupplyChain_Cube dans la barre d'outils
+//   3. Sélectionner UNE requête à la fois (du SELECT au point-virgule), puis F5
+// Si un nom est refusé, le retrouver dans le volet "Métadonnées" et le glisser
+// dans la requête (les noms des attributs peuvent varier légèrement).
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// Q1 - COMMANDES : évolution du nombre de commandes dans le temps
+// Mesure Total Orders = comptage DISTINCT de Order Id (et non le nombre de lignes).
+// Valeurs attendues par année : 2015 = 20 904 ; 2016 = 20 859 ; 2017 = 21 866 ; 2018 = 2 123
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Total Orders] } ON COLUMNS,
+    [Order Date].[Calendar].[Year].MEMBERS ON ROWS
+FROM [SupplyChain Cube];
+
+
+// Q1 bis - même analyse au niveau mensuel (37 mois)
+SELECT
+    { [Measures].[Total Orders], [Measures].[Sales] } ON COLUMNS,
+    [Order Date].[Calendar].[Month].MEMBERS ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q2 - VENTES : chiffre d'affaires par catégorie de produit (tri décroissant)
+// Attendu en tête : Fishing ~ 6 929 654 ; Cleats ~ 4 431 943 ; Camping & Hiking ~ 4 118 426
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Sales], [Measures].[Profit], [Measures].[Profit Margin] } ON COLUMNS,
+    ORDER( [Dim Product].[Category].[Category].MEMBERS, [Measures].[Sales], BDESC ) ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q3 - LIVRAISON : taux de commandes livrées en retard (global et par année)
+// Late Delivery Rate = Late Items / Evaluable Items
+// (les commandes "Shipping canceled" sont exclues du dénominateur)
+// Attendu global : ~ 57,29 %
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Late Items], [Measures].[Evaluable Items], [Measures].[Late Delivery Rate] } ON COLUMNS,
+    { [Order Date].[Calendar].[All] , [Order Date].[Calendar].[Year].MEMBERS } ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q4 - TRANSPORT : quel mode d'expédition présente le plus de retards ?
+// Attendu : First Class ~ 100 % ; Second Class ~ 79,8 % ; Same Day ~ 47,9 % ; Standard ~ 39,8 %
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Late Delivery Rate], [Measures].[Average Shipping Delay] } ON COLUMNS,
+    ORDER( [Dim Shipping].[Shipping Mode].[Shipping Mode].MEMBERS,
+           [Measures].[Late Delivery Rate], BDESC ) ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q5 - GÉOGRAPHIE : quels pays et régions génèrent le plus de ventes ?
+// Attendu en tête (pays) : Estados Unidos ~ 4 879 668 ; Francia ~ 2 879 942 ; México ~ 2 633 195
+// "Country Total" regroupe un pays sur toutes ses régions (Estados Unidos est présent dans 4 régions).
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Sales], [Measures].[Total Orders] } ON COLUMNS,
+    TOPCOUNT( [Dim Geography].[Country Total].[Country Total].MEMBERS, 10, [Measures].[Sales] ) ON ROWS
+FROM [SupplyChain Cube];
+
+
+// Q5 bis - ventes par marché puis par région (hiérarchie Market > Region)
+// Attendu par marché : Europe ~ 10,87 M ; LATAM ~ 10,28 M ; Pacific Asia ~ 8,27 M ; USCA ~ 5,07 M ; Africa ~ 2,29 M
+SELECT
+    { [Measures].[Sales], [Measures].[Profit] } ON COLUMNS,
+    NON EMPTY [Dim Geography].[Geography Hierarchy].[Region].MEMBERS ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q6 - PRODUITS : quelles catégories génèrent le plus de revenus ? (top 10 des produits)
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Sales], [Measures].[Quantity], [Measures].[Profit] } ON COLUMNS,
+    TOPCOUNT( [Dim Product].[Product].[Product].MEMBERS, 10, [Measures].[Sales] ) ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q7 - CLIENTS : quels segments génèrent le plus de revenus ?
+// Attendu : Consumer ~ 19 095 790 ; Corporate ~ 11 168 407 ; Home Office ~ 6 520 538
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Sales], [Measures].[Total Orders], [Measures].[Average Order Value] } ON COLUMNS,
+    [Dim Customer].[Segment].[Segment].MEMBERS ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q8 - PERFORMANCE : évolution mensuelle des performances logistiques
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Late Delivery Rate], [Measures].[Average Shipping Delay] } ON COLUMNS,
+    [Order Date].[Calendar].[Month].MEMBERS ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q9 - CROISSANCE : évolution des ventes par rapport à la période précédente
+// ATTENTION : 2018 ne contient que janvier -> la croissance annuelle 2018 (~ -97 %) est un artefact des données.
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Sales], [Measures].[Sales Growth] } ON COLUMNS,
+    [Order Date].[Calendar].[Year].MEMBERS ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q10 - PERFORMANCE LOGISTIQUE PAR ZONE (axe 3) : taux de retard par marché et mode d'expédition
+// ---------------------------------------------------------------------
+SELECT
+    { [Measures].[Late Delivery Rate] } ON COLUMNS,
+    NON EMPTY ( [Dim Geography].[Market].[Market].MEMBERS *
+                [Dim Shipping].[Shipping Mode].[Shipping Mode].MEMBERS ) ON ROWS
+FROM [SupplyChain Cube];
+
+
+// ---------------------------------------------------------------------
+// Q11 - MEMBRE CALCULÉ LOCAL (WITH MEMBER) : part de chaque catégorie dans les ventes totales
+// ---------------------------------------------------------------------
+WITH MEMBER [Measures].[Part des ventes] AS
+    [Measures].[Sales] / ( [Measures].[Sales], [Dim Product].[Category].[All] ),
+    FORMAT_STRING = "0.00%"
+SELECT
+    { [Measures].[Sales], [Measures].[Part des ventes] } ON COLUMNS,
+    ORDER( [Dim Product].[Category].[Category].MEMBERS, [Measures].[Sales], BDESC ) ON ROWS
+FROM [SupplyChain Cube];

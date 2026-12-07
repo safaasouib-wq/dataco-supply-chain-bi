@@ -1,0 +1,2890 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/15/2026 6:40:22 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-I6NBNJM"
+  DTS:CreatorName="DESKTOP-I6NBNJM\HP"
+  DTS:DTSID="{6D70903B-8658-46D4-BD8A-B888BB9F88A3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="LoadDataCo"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{912B2489-5613-4A1D-A876-3ED2DDD7D709}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[(localdb)\MSSQLLocalDB.SupplyChainDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6DA20739-559A-438F-BB97-14441C260ED2}"
+      DTS:ObjectName="(localdb)\MSSQLLocalDB.SupplyChainDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2022;User ID=;Initial Catalog=SupplyChainDW;Provider=MSOLEDBSQL.1;Persist Security Info=False;Integrated Security=SSPI;Initial File Name=;Server SPN=;Authentication=;Access Token=;Application Name=SSIS-LoadDataCo-{6DA20739-559A-438F-BB97-14441C260ED2}(localdb)\MSSQLLocalDB.SupplyChainDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CSV_DataCo]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{8C855604-E067-4A6F-9860-07049B6C4A38}"
+      DTS:ObjectName="CSV_DataCo">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x002C_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\SupplyChainBI\01_Data\Raw\DataCoSupplyChainDataset.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PaymentType"
+              DTS:DTSID="{AD485794-0947-4CAB-8B14-BC0C5E8867B1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DaysShippingReal"
+              DTS:DTSID="{3E7A7E51-BC13-4234-AB99-1118F222FC8B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DaysShipmentScheduled"
+              DTS:DTSID="{4780A0E8-A1A9-410C-848E-ADD2740F8AE4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BenefitPerOrder"
+              DTS:DTSID="{A1064244-719D-4F06-83AB-B45A174CDB68}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SalesPerCustomer"
+              DTS:DTSID="{F2BADC21-D54A-4105-95E7-85DF83FEFD9B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DeliveryStatus"
+              DTS:DTSID="{30345C8B-613C-4620-B7A7-8F958ECD64C1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LateDeliveryRisk"
+              DTS:DTSID="{B7D5ECDA-C6CE-476A-8310-870B87980CE9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CategoryId"
+              DTS:DTSID="{99D9C928-D72B-47D8-9573-F5A45B8C07DA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CategoryName"
+              DTS:DTSID="{B63C876B-7C5A-4E92-8835-621CD7EC7766}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerCity"
+              DTS:DTSID="{3AA2BAED-701B-433C-B3F9-8FADAE47360C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerCountry"
+              DTS:DTSID="{CE7C3995-BE49-421C-B08A-D40F176C00E4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerEmail"
+              DTS:DTSID="{0B8430D3-684A-4841-92A7-48A0D6EE3982}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerFname"
+              DTS:DTSID="{A6765294-D34E-4C63-B63D-D31B43126122}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerId"
+              DTS:DTSID="{1B3CEB7B-A62E-40C9-8926-86073DBA5B7D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerLname"
+              DTS:DTSID="{B28488D1-EBCC-429E-ABBE-E6DF7710A100}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerPassword"
+              DTS:DTSID="{449B6785-C236-4A16-9098-FD66B8E48543}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerSegment"
+              DTS:DTSID="{D2367FAC-9ED5-447C-A46B-672877E8CA6F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerState"
+              DTS:DTSID="{0CD2A488-4DD2-4C70-B6B3-3B2DB5CC8D00}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerStreet"
+              DTS:DTSID="{D75F283E-3F60-49D3-8FC7-A1895FCFB451}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CustomerZipcode"
+              DTS:DTSID="{09C08F11-3A96-415A-8281-020F08A7A169}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DepartmentId"
+              DTS:DTSID="{F4DB88EA-EA8D-4F31-AC43-9CB8C083A4C4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DepartmentName"
+              DTS:DTSID="{92D27328-404A-4378-88C9-3281F069BE69}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Latitude"
+              DTS:DTSID="{AD8AFAF4-96CA-4EDC-A7B4-527DB6D67D2A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Longitude"
+              DTS:DTSID="{5782670E-EAEA-4BD5-A974-AD3F5A0A271A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Market"
+              DTS:DTSID="{04215635-C1A5-4683-9D34-322FFB11207E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderCity"
+              DTS:DTSID="{10C6722A-166E-4EF5-856F-447E6B62B98A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderCountry"
+              DTS:DTSID="{18411D3F-9949-40FA-BE4A-B9AC0D804C67}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderCustomerId"
+              DTS:DTSID="{D953A798-A54B-4796-BA17-B1A956A8D871}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderDate"
+              DTS:DTSID="{8A61A548-18E7-4B23-BA61-2A0E6AAB00B5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderId"
+              DTS:DTSID="{CF4E160E-551D-49F3-8991-3416DCC89691}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemCardProdId"
+              DTS:DTSID="{42CEBB5B-4C6F-4EB1-ADDB-1E4BC076BFCA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemDiscount"
+              DTS:DTSID="{743BE0D4-5475-404C-BA52-C51365E6FA6F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemDiscountRate"
+              DTS:DTSID="{693F1490-C34C-45D2-8844-A0147C7865BC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemId"
+              DTS:DTSID="{2C49FF85-3FE5-4C6A-B513-073E538A553D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemProductPrice"
+              DTS:DTSID="{9316299C-51F4-46D7-8135-A63F625C7778}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemProfitRatio"
+              DTS:DTSID="{F7078568-64B4-4D2F-8FAA-DEF38C50E509}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemQuantity"
+              DTS:DTSID="{B08B89BB-2626-4D3A-823B-0FB100676788}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Sales"
+              DTS:DTSID="{D972F6DA-1EB1-4B3F-8915-71A53B466994}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderItemTotal"
+              DTS:DTSID="{6FE98459-7846-4DB9-BEE1-B969C136CA6B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderProfitPerOrder"
+              DTS:DTSID="{F96793CE-E394-4389-BD3F-8F7BB785E8E2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderRegion"
+              DTS:DTSID="{08CFE7D6-640B-41BE-A517-1F9BEACB420B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderState"
+              DTS:DTSID="{77CA147C-BEE7-4963-ADCB-B229378E1BA9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderStatus"
+              DTS:DTSID="{35E3BC37-8A60-43E1-9A4F-67169EEC48E7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderZipcode"
+              DTS:DTSID="{BEBA3BC8-8888-4F39-9A4B-1951F6B07041}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductCardId"
+              DTS:DTSID="{13586353-BD5F-4F34-9285-AEBB44E39CF7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductCategoryId"
+              DTS:DTSID="{B87BCBC2-5E01-4CDF-9B89-10BBF642AAB5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductDescription"
+              DTS:DTSID="{417EF73F-81BD-436F-A5B3-1034FCC29543}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductImage"
+              DTS:DTSID="{11B31935-8FDB-47E4-9984-B57CC09FEBF6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductName"
+              DTS:DTSID="{674F741D-0147-43D6-8BBA-4AC6C3B2B091}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductPrice"
+              DTS:DTSID="{554FBD0C-8F14-420B-86E5-2AB7B3504930}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductStatus"
+              DTS:DTSID="{0C2ED661-9D6B-449F-A8FF-643EDE3FBEF0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ShippingDate"
+              DTS:DTSID="{05676C9F-8F1B-4981-B0B3-E5986137DBE5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ShippingMode"
+              DTS:DTSID="{BD34EAC5-1722-4756-9C29-2D9ACC82E51A}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[OLEDB_SupplyChainDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7687DB9C-1553-4877-8BBE-B2BA4EDE2E82}"
+      DTS:ObjectName="OLEDB_SupplyChainDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\SQL2022;Initial Catalog=SupplyChainDW;Provider=MSOLEDBSQL.1;Persist Security Info=False;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-LoadDataCo-{7687DB9C-1553-4877-8BBE-B2BA4EDE2E82}(localdb)\MSSQLLocalDB.SupplyChainDW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Charger DW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{4776C1A0-2D33-4534-8A48-4D6513F498D2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger DW"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7687DB9C-1553-4877-8BBE-B2BA4EDE2E82}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Load_DW;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\CSV vers staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{2A384EA1-8453-4698-9495-B03AFCC307D2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="CSV vers staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\CSV vers staging\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[DataCo_Raw]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\CSV vers staging\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[OLEDB_SupplyChainDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[OLEDB_SupplyChainDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[PaymentType]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PaymentType"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[PaymentType]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[PaymentType]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DaysShippingReal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="DaysShippingReal"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DaysShippingReal]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DaysShippingReal]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DaysShipmentScheduled]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="DaysShipmentScheduled"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DaysShipmentScheduled]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DaysShipmentScheduled]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[BenefitPerOrder]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="BenefitPerOrder"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[BenefitPerOrder]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[BenefitPerOrder]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[SalesPerCustomer]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="SalesPerCustomer"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SalesPerCustomer]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SalesPerCustomer]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DeliveryStatus]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="DeliveryStatus"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DeliveryStatus]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DeliveryStatus]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[LateDeliveryRisk]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="LateDeliveryRisk"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LateDeliveryRisk]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[LateDeliveryRisk]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CategoryId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CategoryId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CategoryId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CategoryId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CategoryName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CategoryName"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CategoryName]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CategoryName]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CustomerCity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CustomerCity"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerCity]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerCity]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CustomerCountry]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CustomerCountry"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerCountry]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerCountry]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CustomerId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CustomerId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CustomerSegment]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CustomerSegment"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerSegment]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerSegment]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CustomerState]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CustomerState"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerState]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerState]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CustomerZipcode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CustomerZipcode"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerZipcode]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerZipcode]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DepartmentId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="DepartmentId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DepartmentId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DepartmentName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="DepartmentName"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentName]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DepartmentName]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Latitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Latitude"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Latitude]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Latitude]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Longitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Longitude"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Longitude]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Longitude]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Market]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Market"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Market]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Market]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderCity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderCity"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderCity]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCity]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderCountry]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderCountry"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderCountry]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCountry]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderCustomerId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderCustomerId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderCustomerId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCustomerId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderDate"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderDate]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderDate]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemCardProdId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemCardProdId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemCardprodId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemCardProdId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemDiscount]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemDiscount"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemDiscount]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemDiscount]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemDiscountRate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemDiscountRate"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemDiscountRate]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemDiscountRate]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemProductPrice]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemProductPrice"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemProductPrice]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemProductPrice]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemProfitRatio]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemProfitRatio"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemProfitRatio]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemProfitRatio]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemQuantity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemQuantity"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemQuantity]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemQuantity]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Sales]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Sales"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Sales]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Sales]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderItemTotal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderItemTotal"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemTotal]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemTotal]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderProfitPerOrder]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderProfitPerOrder"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderProfitPerOrder]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderProfitPerOrder]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderRegion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderRegion"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderRegion]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderRegion]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderState]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderState"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderState]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderState]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderStatus]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderStatus"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderStatus]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderStatus]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[OrderZipcode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="OrderZipcode"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderZipcode]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderZipcode]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ProductCardId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCardId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductCardId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductCardId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ProductCategoryId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategoryId"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductCategoryId]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductCategoryId]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ProductName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductName"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductName]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductName]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ProductPrice]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductPrice"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductPrice]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductPrice]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ProductStatus]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductStatus"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductStatus]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductStatus]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ShippingDate]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ShippingDate"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ShippingDate]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ShippingDate]" />
+                    <inputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ShippingMode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ShippingMode"
+                      externalMetadataColumnId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ShippingMode]"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ShippingMode]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[RowId]"
+                      dataType="i4"
+                      name="RowId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[PaymentType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PaymentType" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DaysShippingReal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DaysShippingReal" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DaysShipmentScheduled]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DaysShipmentScheduled" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[BenefitPerOrder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="BenefitPerOrder" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SalesPerCustomer]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="SalesPerCustomer" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DeliveryStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DeliveryStatus" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LateDeliveryRisk]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="LateDeliveryRisk" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CategoryId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CategoryId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CategoryName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CategoryName" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerCity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerCity" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerCountry]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerCountry" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerSegment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerSegment" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerState]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerState" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CustomerZipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerZipcode" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DepartmentId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DepartmentName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DepartmentName" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Latitude" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Longitude" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Market]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Market" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderCity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderCity" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderCountry]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderCountry" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderCustomerId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderCustomerId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderDate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderDate" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemCardprodId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemCardprodId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemDiscount]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemDiscount" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemDiscountRate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemDiscountRate" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemProductPrice]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemProductPrice" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemProfitRatio]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemProfitRatio" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemQuantity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemQuantity" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Sales]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Sales" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderItemTotal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemTotal" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderProfitPerOrder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderProfitPerOrder" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderRegion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderRegion" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderState]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderState" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderStatus" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[OrderZipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderZipcode" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductCardId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCardId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductCategoryId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategoryId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductName" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductPrice]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductPrice" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ProductStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductStatus" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ShippingDate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ShippingDate" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ShippingMode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ShippingMode" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\CSV vers staging\Source du fichier plat"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="Source du fichier plat"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\CSV vers staging\Source du fichier plat.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CSV_DataCo]"
+                  connectionManagerRefId="Package.ConnectionManagers[CSV_DataCo]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[PaymentType]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[PaymentType]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[PaymentType]"
+                      name="PaymentType"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DaysShippingReal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DaysShippingReal]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DaysShippingReal]"
+                      name="DaysShippingReal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DaysShipmentScheduled]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DaysShipmentScheduled]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DaysShipmentScheduled]"
+                      name="DaysShipmentScheduled"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[BenefitPerOrder]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[BenefitPerOrder]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[BenefitPerOrder]"
+                      name="BenefitPerOrder"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SalesPerCustomer]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SalesPerCustomer]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SalesPerCustomer]"
+                      name="SalesPerCustomer"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DeliveryStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DeliveryStatus]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DeliveryStatus]"
+                      name="DeliveryStatus"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[LateDeliveryRisk]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[LateDeliveryRisk]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[LateDeliveryRisk]"
+                      name="LateDeliveryRisk"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CategoryId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CategoryId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CategoryId]"
+                      name="CategoryId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CategoryName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CategoryName]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CategoryName]"
+                      name="CategoryName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerCity]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerCity]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerCity]"
+                      name="CustomerCity"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerCountry]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerCountry]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerCountry]"
+                      name="CustomerCountry"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerId]"
+                      name="CustomerId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerSegment]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerSegment]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerSegment]"
+                      name="CustomerSegment"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerState]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerState]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerState]"
+                      name="CustomerState"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerZipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerZipcode]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CustomerZipcode]"
+                      name="CustomerZipcode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DepartmentId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DepartmentId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DepartmentId]"
+                      name="DepartmentId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DepartmentName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DepartmentName]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DepartmentName]"
+                      name="DepartmentName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Latitude]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Latitude]"
+                      name="Latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Longitude]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Longitude]"
+                      name="Longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Market]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Market]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Market]"
+                      name="Market"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCity]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderCity]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCity]"
+                      name="OrderCity"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCountry]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderCountry]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCountry]"
+                      name="OrderCountry"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCustomerId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderCustomerId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderCustomerId]"
+                      name="OrderCustomerId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderDate]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderDate]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderDate]"
+                      name="OrderDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderId]"
+                      name="OrderId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemCardProdId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemCardProdId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemCardProdId]"
+                      name="OrderItemCardProdId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemDiscount]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemDiscount]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemDiscount]"
+                      name="OrderItemDiscount"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemDiscountRate]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemDiscountRate]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemDiscountRate]"
+                      name="OrderItemDiscountRate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemId]"
+                      name="OrderItemId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemProductPrice]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemProductPrice]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemProductPrice]"
+                      name="OrderItemProductPrice"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemProfitRatio]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemProfitRatio]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemProfitRatio]"
+                      name="OrderItemProfitRatio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemQuantity]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemQuantity]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemQuantity]"
+                      name="OrderItemQuantity"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Sales]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Sales]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Sales]"
+                      name="Sales"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemTotal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemTotal]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderItemTotal]"
+                      name="OrderItemTotal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderProfitPerOrder]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderProfitPerOrder]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderProfitPerOrder]"
+                      name="OrderProfitPerOrder"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderRegion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderRegion]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderRegion]"
+                      name="OrderRegion"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderState]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderState]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderState]"
+                      name="OrderState"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderStatus]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderStatus]"
+                      name="OrderStatus"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderZipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderZipcode]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[OrderZipcode]"
+                      name="OrderZipcode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductCardId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductCardId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductCardId]"
+                      name="ProductCardId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductCategoryId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductCategoryId]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductCategoryId]"
+                      name="ProductCategoryId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductName]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductName]"
+                      name="ProductName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductPrice]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductPrice]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductPrice]"
+                      name="ProductPrice"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductStatus]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ProductStatus]"
+                      name="ProductStatus"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ShippingDate]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ShippingDate]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ShippingDate]"
+                      name="ShippingDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ShippingMode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ShippingMode]"
+                      length="100"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ShippingMode]"
+                      name="ShippingMode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[PaymentType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PaymentType" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DaysShippingReal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DaysShippingReal" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DaysShipmentScheduled]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DaysShipmentScheduled" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[BenefitPerOrder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="BenefitPerOrder" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SalesPerCustomer]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="SalesPerCustomer" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DeliveryStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DeliveryStatus" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[LateDeliveryRisk]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="LateDeliveryRisk" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CategoryId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CategoryId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CategoryName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CategoryName" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerCity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerCity" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerCountry]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerCountry" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerEmail]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerEmail" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerFname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerFname" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerLname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerLname" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerPassword]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerPassword" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerSegment]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerSegment" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerState]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerState" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerStreet]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerStreet" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CustomerZipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CustomerZipcode" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DepartmentId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DepartmentId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DepartmentName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="DepartmentName" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Latitude" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Longitude" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Market]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Market" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderCity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderCity" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderCountry]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderCountry" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderCustomerId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderCustomerId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderDate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderDate" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemCardProdId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemCardProdId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemDiscount]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemDiscount" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemDiscountRate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemDiscountRate" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemProductPrice]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemProductPrice" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemProfitRatio]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemProfitRatio" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemQuantity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemQuantity" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Sales]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Sales" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderItemTotal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderItemTotal" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderProfitPerOrder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderProfitPerOrder" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderRegion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderRegion" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderState]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderState" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderStatus" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[OrderZipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="OrderZipcode" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductCardId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCardId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductCategoryId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategoryId" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductDescription]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductDescription" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductImage]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductImage" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductName" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductPrice]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductPrice" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ProductStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductStatus" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ShippingDate]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ShippingDate" />
+                    <externalMetadataColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ShippingMode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ShippingMode" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\CSV vers staging.Paths[Sortie de source de fichier plat]"
+              endId="Package\CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source de fichier plat"
+              startId="Package\CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{E93FB30F-5D07-44AD-BCD5-80C730FD29FE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7687DB9C-1553-4877-8BBE-B2BA4EDE2E82}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.DataCo_Raw;     " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{BDEF3846-B664-49F0-8869-2DC540751B86}"
+      DTS:From="Package\Vider staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\CSV vers staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{D7B8E510-F2E4-4316-AAEA-22EBFB8B6D1C}"
+      DTS:From="Package\CSV vers staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Charger DW" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="140,42"
+          Id="Package\Charger DW"
+          TopLeft="602,135" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\CSV vers staging"
+          TopLeft="324,133" />
+        <NodeLayout
+          Size="143,42"
+          Id="Package\Vider staging"
+          TopLeft="65,139" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="208,157">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="116,0"
+              Start="0,0"
+              End="108.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="108.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="488,155">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="114,0"
+              Start="0,0"
+              End="106.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="106.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\CSV vers staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="182,42"
+          Id="Package\CSV vers staging\Source du fichier plat"
+          TopLeft="244,21" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\CSV vers staging\Destination OLE DB"
+          TopLeft="248,175" />
+        <EdgeLayout
+          Id="Package\CSV vers staging.Paths[Sortie de source de fichier plat]"
+          TopLeft="335.75,63">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,112"
+              Start="0,0"
+              End="0,104.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,104.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\CSV vers staging\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

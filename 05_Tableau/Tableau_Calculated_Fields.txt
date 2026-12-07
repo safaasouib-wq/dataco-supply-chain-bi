@@ -1,0 +1,51 @@
+// =====================================================================
+// Tableau - Supply Chain Performance & Analytics (DataCo)
+// Source de données : cube SSAS [SupplyChain Cube], base SupplyChain_Cube,
+// serveur localhost\SQL2022, authentification Windows
+// (fichier de connexion : SupplyChain_Cube.tds).
+//
+// Les KPI sont calculés DANS LE CUBE (script MDX) : Tableau ne recalcule
+// rien. Il n'y a donc aucun champ calculé à créer pour les indicateurs.
+// Seuls deux calculs de table rapides Tableau sont utilisés :
+//   - Évolution du CA : Moyenne mobile (3 mois) sur Item Total ;
+//   - CA par marché   : Pourcentage du total sur Item Total.
+// =====================================================================
+
+// Mesures du cube utilisées dans les tableaux de bord
+//   Sales                  = CA brut (avant remise)
+//   Discount Amount        = remise
+//   Item Total             = CA net (après remise)      -> mesure de CA principale
+//   Profit                 = bénéfice
+//   Quantity               = quantités vendues
+//   Total Orders           = nombre de commandes distinctes (DistinctCount OrderId)
+//   Order Items Count      = nombre de lignes de commande
+//   Late Items / Evaluable Items = lignes en retard / lignes évaluables
+//
+// Mesures calculées dans le script MDX du cube
+//   Average Order Value    = [Item Total] / [Total Orders]
+//   Profit Margin          = [Profit] / [Item Total]
+//   Late Delivery Rate     = [Late Items] / [Evaluable Items]
+//   Average Shipping Delay = [Total Delay Days] / [Evaluable Items]
+//   Sales Growth           = Sales / Sales de la période précédente - 1
+//                            (vide si la période n'a pas de ventes)
+//
+// VALEURS DE CONTRÔLE (sans filtre) - identiques en SQL et dans le cube :
+//   Sales (CA brut)        36 784 734,31
+//   Item Total (CA net)    33 054 402,04
+//   Discount Amount         3 730 378,40
+//   Profit                  3 966 902,97
+//   Quantity                  384 079
+//   Total Orders               65 752
+//   Order Items Count         180 519
+//   Average Order Value          502,71
+//   Profit Margin                12,00 %
+//   Late Delivery Rate           57,29 %  (98 977 / 172 765)
+//   Average Shipping Delay        0,57 jour
+//
+// Taux de retard par mode : First Class 100 % ; Second Class 79,83 % ;
+//   Same Day 47,93 % ; Standard Class 39,77 %.
+// Commandes par année : 2015 = 20 904 ; 2016 = 20 859 ; 2017 = 21 866 ; 2018 = 2 123.
+//
+// ATTENTION : 2018 ne contient que janvier. L'évolution du CA est filtrée
+// sur 2015-2017 ; la croissance annuelle 2018 (-97 %) est un artefact.
+// =====================================================================

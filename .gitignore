@@ -1,0 +1,22 @@
+# Jeu de données (trop volumineux pour GitHub : télécharger depuis la source)
+01_Data/Raw/*.csv
+
+# Visual Studio (SSIS / SSAS)
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Tableau : fichiers de récupération automatique
+~*.twbr
+
+# Anciennes versions et fichiers locaux
+_archive*/
+redemarrer_services_SQL2022.cmd
+Post_LinkedIn.md
+
+# Livrables envoyés séparément
+*.zip
+*.docx
+~$*
